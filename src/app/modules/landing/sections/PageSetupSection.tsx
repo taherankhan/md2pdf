@@ -1,6 +1,6 @@
 import { FC, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { PDF_PAGE_SIZES, PdfPageSize } from '../../../../services/pdfGenerator';
+import { PDF_PAGE_SIZES, PdfPageSize } from '../../../../shared/constants/pageSizes';
 
 export const PageSetupSection: FC = () => {
   const navigate = useNavigate();

@@ -32,6 +32,16 @@ export const GoogleLoginModal: FC = () => {
       return;
     }
 
+    // Lazy-load Google Identity Services only when the login modal opens
+    if (!window.google?.accounts?.id && !document.getElementById('google-gsi-client')) {
+      const script = document.createElement('script');
+      script.id = 'google-gsi-client';
+      script.src = 'https://accounts.google.com/gsi/client';
+      script.async = true;
+      script.defer = true;
+      document.head.appendChild(script);
+    }
+
     const interval = setInterval(() => {
       if (window.google?.accounts?.id && googleBtnContainerRef.current) {
         clearInterval(interval);

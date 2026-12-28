@@ -111,8 +111,9 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="mask-icon" href="/favicon.svg" color="#6c63ff" />
 
-    <!-- PWA Manifest -->
+    <!-- PWA Manifest & Agentic Resource Discovery -->
     <link rel="manifest" href="/site.webmanifest" />
+    <link rel="ard" href="/.well-known/ard.json" type="application/json" />
 
     <!-- =============================================
          PRECONNECT & DNS PREFETCH (Performance)
@@ -123,20 +124,22 @@
     <link rel="preconnect" href="https://www.googletagmanager.com" />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
     <link rel="dns-prefetch" href="https://www.google-analytics.com" />
-    <script src="https://accounts.google.com/gsi/client" async defer></script>
 
     <!-- =============================================
-         FONTS
+         FONTS (non-blocking for fast FCP/LCP)
     ============================================= -->
     <link
-        rel="preload"
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Fira+Code:wght@400;500&family=Syne:wght@700;800&display=swap"
-        as="style"
-    />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Fira+Code:wght@400;500&family=Syne:wght@700;800&display=swap"
         rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Fira+Code:wght@400;500&family=Syne:wght@700;800&display=swap"
+        media="print"
+        onload="this.media='all'"
     />
+    <noscript>
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Fira+Code:wght@400;500&family=Syne:wght@700;800&display=swap"
+        />
+    </noscript>
 
     <!-- =============================================
          STYLES

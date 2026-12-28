@@ -1,0 +1,34 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "MD2PDFX",
+    "identifier": "md2pdfx.vercel.app"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:md2pdfx.vercel.app:web:editor",
+      "displayName": "MD2PDFX Markdown to PDF Editor",
+      "type": "text/html",
+      "url": "https://md2pdfx.vercel.app/editor",
+      "description": "Free browser-based Markdown to PDF converter powered by Headless Chromium and Mermaid.js v11. Exports 100% native vector PDFs with 5 paper sizes, 6 print themes, and smart page breaks.",
+      "representativeQueries": [
+        "Convert Markdown to vector PDF online for free",
+        "Export Markdown with Mermaid diagrams to PDF",
+        "Create a Dark Mode OLED PDF from Markdown",
+        "Build an ATS-friendly PDF resume in Markdown"
+      ]
+    },
+    {
+      "identifier": "urn:air:md2pdfx.vercel.app:docs:llms-txt",
+      "displayName": "MD2PDFX AI Summary (llms.txt)",
+      "type": "text/markdown",
+      "url": "https://md2pdfx.vercel.app/llms.txt",
+      "description": "Concise Markdown index of MD2PDFX capabilities, supported paper sizes, print themes, comparison table, and guides.",
+      "representativeQueries": [
+        "What is MD2PDFX?",
+        "MD2PDFX vs Pandoc",
+        "What paper sizes and themes does MD2PDFX support?"
+      ]
+    }
+  ]
+}
