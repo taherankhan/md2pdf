@@ -33,8 +33,8 @@ const LandingPage: FC = () => {
   return (
     <div className="lp-root app-container">
       <SeoHead
-        title="MD2PDFX – Markdown Editor | PDF, HTML & MD Export | Mermaid Diagrams"
-        description="Free Markdown workspace with CodeMirror editor, live preview, Mermaid.js v11 diagrams, smart page breaks, and vector PDF, HTML, or Markdown export. Six print themes — no signup to start."
+        title="MD2PDFX – Free Markdown to PDF Converter & Editor"
+        description="Free MD to PDF editor with live preview, Mermaid.js v11 diagrams, 6 print themes & vector PDF export. No signup required."
         canonicalPath="/"
       />
       <LandingBackground />
