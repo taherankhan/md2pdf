@@ -1459,8 +1459,8 @@
 .wf-break-tag {
   font-size: 6.5px;
   font-weight: 800;
-  background: #10b981;
-  color: #064e3b;
+  background: #34d399;
+  color: #022c22;
   padding: 1px 3px;
   border-radius: 2px;
   display: inline-flex;
@@ -1776,7 +1776,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #8b5cf6;
+  color: #a78bfa;
 }
 
 .lp-faq-question {

@@ -7,6 +7,7 @@ import {
   logoutUser,
 } from '../services/authService';
 import { toast } from 'react-toastify';
+import { runWhenIdle } from '../utils/deferNonCritical';
 
 export interface AuthContextType {
   user: UserProfile | null;
@@ -32,22 +33,33 @@ export const AuthProvider: FC<{ children: ReactNode }> = ({ children }) => {
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isLoginModalOpen, setIsLoginModalOpen] = useState<boolean>(false);
 
-  // Hydrate user on mount
+  // Hydrate user on mount (defer when no cached session so / stays fast)
   useEffect(() => {
     let mounted = true;
-    fetchCurrentUser()
-      .then((remoteUser) => {
-        if (mounted) {
-          setUser(remoteUser);
-          setIsLoading(false);
-        }
-      })
-      .catch(() => {
-        if (mounted) setIsLoading(false);
-      });
+    const hydrate = () => {
+      fetchCurrentUser()
+        .then((remoteUser) => {
+          if (mounted) {
+            setUser(remoteUser);
+            setIsLoading(false);
+          }
+        })
+        .catch(() => {
+          if (mounted) setIsLoading(false);
+        });
+    };
 
+    if (getStoredUser()) {
+      hydrate();
+      return () => {
+        mounted = false;
+      };
+    }
+
+    const cancel = runWhenIdle(hydrate, 2500);
     return () => {
       mounted = false;
+      cancel();
     };
   }, []);
 

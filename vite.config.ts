@@ -48,6 +48,10 @@ export default defineConfig(({ mode }) => ({
   base: '/',
   build: {
     chunkSizeWarningLimit: 3000,
+    modulePreload: {
+      resolveDependencies: (_filename, deps) =>
+        deps.filter((dep) => !dep.includes('mermaid') && !dep.includes('codemirror')),
+    },
     rollupOptions: {
       output: {
         manualChunks(id) {
