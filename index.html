@@ -120,9 +120,7 @@
     ============================================= -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://accounts.google.com" />
-    <link rel="preconnect" href="https://www.googletagmanager.com" />
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
     <link rel="dns-prefetch" href="https://www.google-analytics.com" />
 
     <!-- =============================================
@@ -142,9 +140,20 @@
     </noscript>
 
     <!-- =============================================
-         STYLES
+         STYLES (inlined splash CSS removes render-blocking request)
     ============================================= -->
-    <link rel="stylesheet" id="layout-styles-anchor" href="/splash-screen.css" />
+    <style id="layout-styles-anchor">
+        body{margin:0;padding:0;background-color:#050810;color:#f1f5f9}
+        .splash-screen{position:fixed;z-index:10000;width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:#050810;color:#f1f5f9;overflow:hidden}
+        .loading-container{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center}
+        .loading-text{font-size:56px;font-weight:700;letter-spacing:12px;color:#1f2937;text-transform:uppercase;opacity:0;transform:scale(.8);margin-bottom:40px}
+        .loading-percentage{font-size:18px;font-weight:600;color:#3b82f6;margin-bottom:16px;opacity:0;letter-spacing:2px}
+        .progress-container{width:400px;height:6px;background:#e5e7eb;border-radius:3px;overflow:hidden;opacity:0;position:relative}
+        .progress-bar{width:0%;height:100%;background:linear-gradient(90deg,#3b82f6 0%,#2563eb 100%);border-radius:3px}
+        [data-bs-theme='dark'] .splash-screen{background:#0f172a;color:#f1f5f9}
+        [data-bs-theme='dark'] .loading-text{color:#f1f5f9}
+        [data-bs-theme='dark'] .progress-container{background:#1e293b}
+    </style>
 
     <!-- =============================================
          GOOGLE ANALYTICS (gtag.js)

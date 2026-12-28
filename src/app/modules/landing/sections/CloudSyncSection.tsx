@@ -96,7 +96,7 @@ export const CloudSyncSection: FC = () => {
               <div className="cloud-feat-icon feat-google">
                 <i className="bi bi-google" />
               </div>
-              <h4 className="cloud-feat-title">1-Click Google OAuth</h4>
+              <h3 className="cloud-feat-title">1-Click Google OAuth</h3>
               <p className="cloud-feat-desc">
                 No tedious passwords or email verification links. Sign in with your existing Google credentials in under 2 seconds.
               </p>
@@ -106,7 +106,7 @@ export const CloudSyncSection: FC = () => {
               <div className="cloud-feat-icon feat-db">
                 <i className="bi bi-hdd-network-fill" />
               </div>
-              <h4 className="cloud-feat-title">MongoDB Atlas Vault</h4>
+              <h3 className="cloud-feat-title">MongoDB Atlas Vault</h3>
               <p className="cloud-feat-desc">
                 Enterprise-grade cloud storage automatically saves your Markdown content, active typography theme, and custom margin setup.
               </p>
@@ -116,7 +116,7 @@ export const CloudSyncSection: FC = () => {
               <div className="cloud-feat-icon feat-share">
                 <i className="bi bi-share-fill" />
               </div>
-              <h4 className="cloud-feat-title">Live Shareable Links</h4>
+              <h3 className="cloud-feat-title">Live Shareable Links</h3>
               <p className="cloud-feat-desc">
                 Generate clean, shareable read-only links with custom titles. When you update your document, shared links sync automatically.
               </p>
@@ -126,7 +126,7 @@ export const CloudSyncSection: FC = () => {
               <div className="cloud-feat-icon feat-offline">
                 <i className="bi bi-wifi-off" />
               </div>
-              <h4 className="cloud-feat-title">Offline-First Resilience</h4>
+              <h3 className="cloud-feat-title">Offline-First Resilience</h3>
               <p className="cloud-feat-desc">
                 Losing internet connection never halts your flow. LocalStorage captures every keystroke and syncs with the cloud once reconnected.
               </p>

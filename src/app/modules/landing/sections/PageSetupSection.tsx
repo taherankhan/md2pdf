@@ -181,7 +181,7 @@ export const PageSetupSection: FC = () => {
               <div className="smart-breaks-header">
                 <div className="smart-icon"><i className="bi bi-shield-check" /></div>
                 <div>
-                  <h4 className="smart-title">Smart Page Breaks &amp; Layout Engine</h4>
+                  <h3 className="smart-title">Smart Page Breaks &amp; Layout Engine</h3>
                   <p className="smart-desc">
                     Unlike basic converters that slice lines across page seams, MD2PDFX computes layout boundaries to keep your documents presentation-ready.
                   </p>

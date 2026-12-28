@@ -125,7 +125,7 @@ export const FaqSection: FC = () => {
           <div className="lp-faq-prompt-card">
             <i className="bi bi-chat-heart-fill prompt-icon" />
             <div className="prompt-text">
-              <h4>Still have questions or feature suggestions?</h4>
+              <h3>Still have questions or feature suggestions?</h3>
               <p>Explore the live editor with our sample documents or drop us a note in the contact form below.</p>
             </div>
             <a href="#lp-contact" className="lp-faq-prompt-btn">

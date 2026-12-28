@@ -239,7 +239,7 @@
 }
 
 .lp-line-num {
-  color: #475569;
+  color: #94a3b8;
   user-select: none;
   min-width: 22px;
   text-align: right;
@@ -609,8 +609,8 @@
 }
 
 .lp-size-btn.active .size-badge {
-  background: #10b981;
-  color: #064e3b;
+  background: #34d399;
+  color: #022c22;
 }
 
 .size-sub {
@@ -1291,7 +1291,7 @@
 
 .wf-file-name {
   font-size: 9px;
-  color: #64748b;
+  color: #94a3b8;
   margin-left: 4px;
   font-family: monospace;
 }
@@ -1307,7 +1307,7 @@
 
 .wf-tok-h { color: #818cf8; font-weight: bold; }
 .wf-tok-title { color: #f1f5f9; font-weight: 600; }
-.wf-tok-meta { color: #64748b; }
+.wf-tok-meta { color: #94a3b8; }
 .wf-tok-val { color: #34d399; }
 .wf-tok-kw { color: #c084fc; }
 .wf-tok-ident { color: #38bdf8; }
@@ -1858,6 +1858,7 @@
   text-align: left;
 }
 
+.prompt-text h3,
 .prompt-text h4 {
   font-size: 14.5px;
   font-weight: 700;

@@ -3164,14 +3164,15 @@ html {
 
 .lp-mockup-theme-dots {
   display: flex;
-  gap: 5px;
+  align-items: center;
+  gap: 8px;
 }
 
 .lp-mockup-theme-dot {
-  width: 17px;
-  height: 17px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.15);
+  border: 2px solid rgba(255, 255, 255, 0.2);
   cursor: pointer;
   padding: 0;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);

@@ -121,6 +121,7 @@ export async function fetchCurrentUser(): Promise<UserProfile | null> {
       if (token) setStoredSession(data.user, token);
       return data.user;
     }
+    clearStoredSession();
     return null;
   } catch (e) {
     // If offline or network issue, fallback to cached user

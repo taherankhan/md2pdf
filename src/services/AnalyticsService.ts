@@ -41,6 +41,8 @@ const log = (...args: unknown[]) => {
   if (IS_DEV) console.log('[Analytics]', ...args);
 };
 
+let reactGaInitialized = false;
+
 function sendViaWindowGtag(eventName: string, params: Record<string, unknown>) {
   const w = window as unknown as { gtag?: (...args: unknown[]) => void };
   if (typeof w.gtag === 'function') {
@@ -61,24 +63,36 @@ export const AnalyticsService = {
       return;
     }
 
+    // Avoid loading gtag/js a second time if index.html already injected it
+    const existingGtag =
+      typeof document !== 'undefined' &&
+      Boolean(document.querySelector('script[src*="googletagmanager.com/gtag/js"]'));
+    if (existingGtag) {
+      log('gtag.js already loaded by index.html — skipping duplicate ReactGA.initialize');
+      return;
+    }
+
     ReactGA.initialize(ANALYTICS_ID);
+    reactGaInitialized = true;
     log('initialized', ANALYTICS_ID);
   },
 
   trackPageView: (path: string, title?: string) => {
     log('pageview', path, title);
-    if (!ANALYTICS_ID) return;
-
-    ReactGA.send({
-      hitType: 'pageview',
-      page: path,
-      title: title ?? document.title,
-    });
+    if (reactGaInitialized && ANALYTICS_ID) {
+      ReactGA.send({
+        hitType: 'pageview',
+        page: path,
+        title: title ?? document.title,
+      });
+      return;
+    }
+    sendViaWindowGtag('page_view', { page_path: path, page_title: title ?? document.title });
   },
 
   trackEvent: (category: string, action: string, label?: string) => {
     log('event', category, action, label);
-    if (ANALYTICS_ID) {
+    if (reactGaInitialized && ANALYTICS_ID) {
       ReactGA.event({
         category,
         action,

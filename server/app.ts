@@ -249,7 +249,7 @@ apiRouter.get('/auth/me', optionalAuth, (req: Request, res: Response) => {
   if (req.user) {
     return res.status(200).json({ user: req.user });
   }
-  return res.status(401).json({ user: null });
+  return res.status(200).json({ user: null });
 });
 
 // POST /auth/logout - Clear user session
