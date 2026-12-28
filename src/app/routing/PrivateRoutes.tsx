@@ -8,6 +8,7 @@ const LandingPage = lazy(() => import("../modules/landing/LandingPage"));
 const EditorPage = lazy(() => import("../modules/editor/EditorPage"));
 const PrivacyPolicyPage = lazy(() => import("../modules/legal/PrivacyPolicyPage"));
 const TermsPage = lazy(() => import("../modules/legal/TermsPage"));
+const GuidePage = lazy(() => import("../modules/guides/GuidePage"));
 
 const TOPBAR_COLOR = "#6c63ff";
 
@@ -53,6 +54,15 @@ const PrivateRoutes = () => {
         element={
           <SuspensedView>
             <TermsPage />
+          </SuspensedView>
+        }
+      />
+
+      <Route
+        path="/guides/:slug"
+        element={
+          <SuspensedView>
+            <GuidePage />
           </SuspensedView>
         }
       />

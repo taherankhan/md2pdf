@@ -1,151 +1,111 @@
-# 📄 MD-PDF-Generator (Markdown to PDF Converter) https://md2pdfx.vercel.app/
+# MD2PDFX — Free Markdown to PDF Converter
 
-[![React Version](https://img.shields.io/badge/react-v18.2.0-blue.svg?logo=react)](https://reactjs.org/)
-[![Vite Version](https://img.shields.io/badge/vite-v6.4.2-64748b.svg?logo=vite)](https://vitejs.dev/)
-[![TypeScript](https://img.shields.io/badge/typescript-v5.3.3-3178c6.svg?logo=typescript)](https://www.typescriptlang.org/)
+[![Live App](https://img.shields.io/badge/Live-md2pdfx.vercel.app-6c63ff.svg)](https://md2pdfx.vercel.app/)
+[![React](https://img.shields.io/badge/React-18.2-61dafb.svg?logo=react)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.3-3178c6.svg?logo=typescript)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-6.4-646cff.svg?logo=vite)](https://vite.dev/)
+[![Mermaid](https://img.shields.io/badge/Mermaid.js-v11-ff3670.svg)](https://mermaid.js.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-**MD-PDF-Generator** is a highly optimized, professional, and entirely client-side web application designed to write, preview, and convert Markdown documents into beautiful, production-ready PDF files. 
+**[MD2PDFX](https://md2pdfx.vercel.app/)** is a free, browser-based **Markdown to PDF converter** (`MD to PDF`) powered by **Headless Chromium (Puppeteer)** and **Mermaid.js v11**. It exports 100% native **vector PDFs** with selectable text, clickable hyperlinks, **5 standard paper formats**, **6 curated print themes**, and **smart page breaks** — with no signup required to start.
 
-Built with **React**, **TypeScript**, and **Vite**, it combines a clean, user-friendly live editor interface with advanced multi-theme document compilers and page-break optimizing PDF renderers.
-
----
-
-## 🌟 Key Features
-
-### 1. Live Markdown Editor with Document Analytics
-* **Split-Screen Workspace:** Interactive real-time rendering. Write markdown on the left, see it styled instantly on the right.
-* **Smart Insertion & Editing:** Integrated monospaced editor pane supporting standard hotkeys.
-* **Document Analytics:** Real-time counter reporting character counts, word counts, and line counts.
-* **Focus Modes:** Instantly toggle either the Editor or the Preview pane into fullscreen to maximize screen real estate.
-* **Frontmatter-Aware Compiler:** Automatically parses and strips YAML frontmatter, making it fully compatible with files imported from Obsidian, Jekyll, Hugo, or Gatsby.
-
-### 2. Six Custom-Curated Document Themes
-Easily select typography, spacing, and styling targeted for various use-cases:
-* **Professional:** Clean, modern corporate layout using the *Inter* font family and crisp blue accents.
-* **Academic:** Formal document format utilizing serif typography (*Merriweather* / *Georgia*), tailored line spacing (`1.8`), and traditional black margins.
-* **Minimal:** A sleek, high-whitespace grayscale style utilizing *Helvetica Neue* for minimalists.
-* **Creative:** Bold, modern design utilizing the *Poppins* font family, orange/red accents, and warm highlighted sections.
-* **Dark:** Eye-strain-reducing dark mode workspace featuring *Roboto*, dark-gray backdrops, and soft green/blue highlights.
-* **Resume (CV):** Highly optimized layout tailored specifically for CVs. Uses tight grid spacing (`1.4` line-height), standard `11pt Calibri` body text, elegant *Georgia* section headers, and compact margins to fit details onto single pages.
-
-### 3. Smart PDF Generation & Layout Optimization
-* **A4 Standard Conformity:** Outputs documents formatted precisely for international standard A4 dimensions (210mm x 297mm).
-* **Smart Page Breaks:** Features custom CSS rule-avoidance injection (`page-break-inside: avoid` and `break-inside: avoid` for `h1`-`h6`, `pre`, `code`, `table`, list elements, and `blockquote`) preventing content from being split awkwardly across page seams.
-* **Syntax Highlighting Preservation:** Syntax highlighted code blocks styled via PrismJS (using the premium *Tomorrow* theme) are fully rendered and preserved in the final PDF.
-* **Cross-Origin Image Resolution:** Automatically parses all external image paths (`<img>`) in the Markdown. Attempts to fetch them, convert them to local Base64 Data URLs, and injects them to prevent blank spaces/tainted canvas blocks. Runs an automated fallback proxy (`allorigins`) for strict CORS-protected assets.
-
-### 4. 100% Client-Side Privacy-Centric Sharing
-* **Zero Backend Storage:** Share your markdown files without storing a single byte on external databases.
-* **LZString Hash Compression:** Compresses both your Markdown text and chosen theme configurations into a highly compressed, URI-safe string that is appended directly to the URL hash fragment (`#d=...`).
-* **Maximum Security:** Because the data payload resides in the URL hash, it is never transmitted to the hosting web server during network hops, guaranteeing full data ownership and client-side privacy.
+- **Live App:** https://md2pdfx.vercel.app/
+- **Open Editor:** https://md2pdfx.vercel.app/editor
+- **AI / LLM Index:** https://md2pdfx.vercel.app/llms.txt ([full reference](https://md2pdfx.vercel.app/llms-full.txt))
 
 ---
 
-## 🛠️ Technological Stack
+## Key Features
 
-* **Core Framework:** React 18.2.0 & TypeScript 5.3.3
-* **Build Engine:** Vite 6.4.2
-* **Styling & Icons:** SASS (SCSS), Bootstrap 5.3.3 (`react-bootstrap`), & Bootstrap Icons
-* **Markdown Compiler:** `marked` (with GFM line-breaks activated)
-* **PDF Synthesis:** `jspdf` & `html2canvas`
-* **Syntax Highlighting:** `prismjs` & `prism-themes` (Tomorrow CSS)
-* **URL Compression:** `lz-string`
-* **Animations:** GSAP (GreenSock Animation Platform) for the percentage-loader splash screen
-* **State Management:** React Query 3.38.0
-* **Form & Validation Handler:** Formik & Yup
-* **Routing:** React Router DOM 6
-* **Analytics Tracker:** React GA4 (Google Analytics)
+- **100% Native Vector PDF Export:** Powered by Headless Chromium (`puppeteer-core`) so headings, body text, code blocks, and SVG diagrams remain selectable, searchable, and razor-sharp at 300+ DPI.
+- **Mermaid.js v11 Diagrams:** Renders flowcharts, sequence diagrams, ER diagrams, class diagrams, and mindmaps (with or without code fences) as scalable vector SVGs.
+- **5 Standard Paper Sizes & Millimeter Margins:** A3, A4, A5, US Letter (`8.5 × 11 in`), and US Legal (`8.5 × 14 in`) with 4-sided millimeter margin controls or Full Bleed (`0 mm`).
+- **Smart Page Breaks:** Block-aware pagination prevents slicing code blocks, tables, diagrams, and orphan headings across page boundaries.
+- **6 Curated Print Themes:**
+  - **Professional** — Clean corporate sans-serif layout
+  - **Academic** — Merriweather serif styling for research notes and study guides
+  - **Minimal** — Airy, high-whitespace modern layout
+  - **Creative** — Vibrant headings and modern accents
+  - **Dark** — True OLED black background with light text and matching dark diagram palettes
+  - **Resume** — Compact, ATS-friendly single-page CV layout
+- **Multi-Format Export:** Export to vector PDF, standalone themed HTML, or raw Markdown (`.md`).
+- **Privacy-First & Optional Cloud Sync:** Runs in the browser sandbox by default with no signup required. Optional 1-click Google OAuth enables a personal MongoDB Atlas cloud library, shareable read-only links, and offline local fallback.
 
 ---
 
-## 🚀 Getting Started
+## MD2PDFX vs Alternatives
+
+| Capability | MD2PDFX | Browser Print (`Ctrl+P`) | Basic Online Converters | Pandoc / CLI Tools |
+|---|---|---|---|---|
+| **PDF Quality** | 100% Native Vector PDF (Puppeteer) | Variable | Often blurry raster canvas | Vector PDF (requires LaTeX) |
+| **Mermaid Diagrams** | Native v11 + unfenced auto-detect | Often clipped or distorted | Broken or unsupported | Requires extra filter setup |
+| **Paper Sizes** | A3, A4, A5, US Letter, US Legal | Printer default only | Usually A4 only | CLI geometry flags |
+| **Smart Page Breaks** | Block-aware orphan & cut prevention | Slices code blocks | Slices code blocks | Manual `\pagebreak` tags |
+| **Dark Mode PDF** | Full OLED black & light text | Strips/inverts colors | Forces white background | Manual CSS/LaTeX tuning |
+| **Cloud Library & Share** | Optional Google OAuth + MongoDB Atlas | None | None | Local filesystem / Git |
+
+---
+
+## Guides & Comparisons
+
+- [How to Convert Markdown with Mermaid Diagrams to Vector PDF](https://md2pdfx.vercel.app/guides/markdown-mermaid-to-pdf)
+- [How to Export Markdown to Dark Mode (OLED) PDF](https://md2pdfx.vercel.app/guides/markdown-to-pdf-dark-mode)
+- [How to Create an ATS-Friendly PDF Resume in Markdown](https://md2pdfx.vercel.app/guides/markdown-resume-to-pdf)
+- [MD2PDFX vs Pandoc vs Browser Print](https://md2pdfx.vercel.app/guides/md2pdfx-vs-pandoc)
+
+---
+
+## Tech Stack
+
+- **Frontend:** React 18, TypeScript, Vite 6, CodeMirror 6, React Router DOM 6, Bootstrap 5
+- **Markdown & Diagrams:** `marked` (GFM), `mermaid` v11, `prismjs`
+- **PDF Engine:** Headless Chromium via `puppeteer-core` (with client-side preview & export tooling)
+- **Backend & Storage:** Express 5, Node.js, MongoDB Atlas, Google OAuth 2.0
+- **Analytics:** Google Analytics 4 (`react-ga4`), Vercel Analytics & Speed Insights
+
+---
+
+## Getting Started
 
 ### Prerequisites
-Make sure you have Node.js (v18.x or higher) and npm/yarn installed on your machine.
+- Node.js v18+ and npm
 
 ### Installation
-Clone the repository and install the required dependencies:
 ```bash
-git clone https://github.com/taherankhan/PDF_Generator.git
-cd PDF_Generator
+git clone https://github.com/taherankhan/md2pdf.git
+cd md2pdf
 npm install
 ```
 
 ### Run Development Server
-Spin up the Vite local development server with hot module replacement (HMR):
 ```bash
 npm run dev
 ```
-Open [http://localhost:5173](http://localhost:5173) in your browser.
+Open http://localhost:5173 in your browser.
 
-### Build for Production
-Compile the optimized static build of the application:
+### Build & Optional Prerender
 ```bash
 npm run build
+npm run prerender   # Optional: generates static HTML snapshots in dist/ when Chromium is available
 ```
-This command outputs static client assets in the `/dist` directory.
 
-### Preview Production Build Locally
-You can preview the compiled static build using Vite:
+### Run Production Server Locally
 ```bash
-npm run preview
-```
-
-### Running Server Mode
-The project includes a lightweight Node/Express production hosting server in [server.js](file:///d:/git_projects/PDF_Generator/server.js). You can run this file to host the production-compiled `dist` folder:
-```bash
-node server.js
-```
-The application will serve from [http://localhost:3026](http://localhost:3026).
-
----
-
-## 📂 Directory Structure
-
-The key structure of the application is organized as follows:
-
-```text
-PDF_Generator/
-├── public/                  # Static assets (Favicons, webmanifests, loading styles)
-├── src/
-│   ├── admin/               # SCSS themes, global helper components, and i18n
-│   │   ├── assets/          # SASS styling sheets
-│   │   └── i18n/            # Language translation providers
-│   ├── api/                 # Axios configurations and endpoint services
-│   ├── app/                 # Routing, Views and Pages
-│   │   ├── modules/
-│   │   │   ├── editor/      # Main workspace, input/preview panels, and export engines
-│   │   │   └── landing/     # App entry portal & landing layout
-│   │   └── routing/         # React Router navigation maps
-│   ├── services/            # Core business logic
-│   │   ├── AnalyticsService.ts    # GA4 trackers (event, pages, downloads)
-│   │   ├── markdownParser.ts      # Marked.js config & frontmatter removal
-│   │   ├── pdfGenerator.ts        # jsPDF/html2canvas sandbox rendering rules
-│   │   └── shareLinkService.ts    # LZString URL hash encoders/decoders
-│   ├── themes/              # Custom design sheets (Academic, Resume, Creative, etc.)
-│   ├── main.tsx             # Application mount entrypoint
-│   └── vite-env.d.ts        # TypeScript declarations
-├── server.js                # Express static server for host environments
-├── vite.config.ts           # Vite plugin settings
-├── tsconfig.json            # TypeScript configuration
-└── package.json             # Package scripts & dependency list
+npm start
 ```
 
 ---
 
-## ⚙️ Environment Variables
+## Environment Variables
 
-To activate Google Analytics tracking, configure a `.env` file in the root directory:
+Configure `.env` (see `.env.example` for full list):
 
 ```env
 GA_MEASUREMENT_ID=your-google-analytics-id
 ```
 
-If this variable is not provided, the analytics service automatically runs in development logging mode without throwing errors.
-
 ---
 
-## ⚖️ License
+## License
 
 Distributed under the MIT License. See `LICENSE` for more information.

@@ -78,7 +78,7 @@ const HeroSection: FC<Props> = ({ selectedTheme, onThemeChange }) => {
 
           {/* ── Subtitle (no entrance animation — Lighthouse LCP element) */}
           <p className="lp-hero-sub">
-            Next-generation Markdown studio with live split preview, native Mermaid diagrams, and high-precision vector PDF export powered by Headless Chromium. Crystal-clear text, perfect page breaks, and zero image slicing.
+            MD2PDFX is a free online MD to PDF converter and Markdown studio powered by Headless Chromium. Write with live split preview, render Mermaid.js v11 diagrams as vector SVGs, pick from 6 print themes (including Dark Mode and Resume), and export crisp, selectable PDFs with smart page breaks — no signup required.
           </p>
 
           <ul className="lp-hero-chips" aria-label="Editor highlights">

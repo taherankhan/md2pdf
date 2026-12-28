@@ -343,7 +343,7 @@ export const HERO_FEATURE_CHIPS = [
 
 export const DEVELOPER = {
   githubUsername: 'taherankhan',
-  repoUrl: 'https://github.com/taherankhan/PDF_Generator',
+  repoUrl: 'https://github.com/taherankhan/md2pdf',
   role: 'Full-Stack Developer',
   stack: ['React', 'TypeScript', 'Vite', 'Node.js', 'Puppeteer', 'Mermaid', 'MongoDB'],
 } as const;

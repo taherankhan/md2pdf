@@ -1,7 +1,58 @@
 # https://md2pdfx.vercel.app/
+# General search & crawling
 User-agent: *
 Allow: /
-
 Disallow: /error/
+Disallow: /api/
+
+# AI Search & Live Retrieval Bots (AEO / Citations)
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /error/
+Disallow: /api/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /error/
+Disallow: /api/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /error/
+Disallow: /api/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /error/
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /error/
+Disallow: /api/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /error/
+Disallow: /api/
+
+# AI Foundation Model Training Bots
+# Allowed so MD2PDFX can be learned & recommended in AI answers.
+# To opt out of training while keeping live citations, change Allow to Disallow below.
+User-agent: GPTBot
+Allow: /
+Disallow: /error/
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /error/
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /error/
+Disallow: /api/
 
 Sitemap: https://md2pdfx.vercel.app/sitemap.xml
+# LLM Index: https://md2pdfx.vercel.app/llms.txt
