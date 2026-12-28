@@ -12,7 +12,8 @@
     "start": "tsx server.js",
     "test": "node test/server-endpoints.test.mjs",
     "build:server": "esbuild server/app.ts --outfile=server/app.js --bundle --platform=node --format=esm --external:mongodb --external:express --external:cors --external:express-rate-limit --external:puppeteer-core",
-    "init-db": "node scripts/init-mongodb.mjs"
+    "init-db": "node scripts/init-mongodb.mjs",
+    "prerender": "node scripts/prerender.mjs"
   },
   "dependencies": {
     "@codemirror/autocomplete": "^6.20.0",

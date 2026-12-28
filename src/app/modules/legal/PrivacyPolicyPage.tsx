@@ -1,5 +1,6 @@
 import { FC } from 'react';
 import LegalLayout from './LegalLayout';
+import SeoHead from '../../../shared/components/SeoHead';
 import {
   LEGAL_CONTACT_EMAIL,
   LEGAL_DOMAIN,
@@ -10,6 +11,11 @@ import {
 
 const PrivacyPolicyPage: FC = () => (
   <LegalLayout title="Privacy Policy">
+    <SeoHead
+      title="Privacy Policy | MD2PDFX"
+      description="Learn how MD2PDFX handles your Markdown documents, browser sandbox defaults, optional Google OAuth cloud library, and share links."
+      canonicalPath="/privacy"
+    />
     <p>
       This Privacy Policy describes how {LEGAL_OPERATOR} (&quot;we&quot;, &quot;us&quot;) collects,
       uses, and shares information when you use {LEGAL_SITE_NAME} — {LEGAL_PRODUCT_NAME} — at{' '}

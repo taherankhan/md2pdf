@@ -1,5 +1,6 @@
 import { FC } from 'react';
 import LegalLayout from './LegalLayout';
+import SeoHead from '../../../shared/components/SeoHead';
 import {
   LEGAL_CONTACT_EMAIL,
   LEGAL_DOMAIN,
@@ -10,6 +11,11 @@ import {
 
 const TermsPage: FC = () => (
   <LegalLayout title="Terms of Service">
+    <SeoHead
+      title="Terms of Service | MD2PDFX"
+      description="Terms of Service for using MD2PDFX, the free browser-based Markdown editor and vector PDF converter."
+      canonicalPath="/terms"
+    />
     <p>
       These Terms of Service (&quot;Terms&quot;) govern your access to and use of {LEGAL_SITE_NAME} —{' '}
       {LEGAL_PRODUCT_NAME} — operated by {LEGAL_OPERATOR} at {LEGAL_DOMAIN} (the &quot;Service&quot;).

@@ -1,0 +1,33 @@
+# MD2PDFX
+
+> MD2PDFX is a free, browser-based Markdown to PDF converter powered by Headless Chromium (Puppeteer) and Mermaid.js v11. It exports 100% native vector PDFs with selectable text, clickable links, 5 standard paper formats, 6 curated print themes, and smart page breaks—with no signup required to start.
+
+## Core Capabilities
+
+- **Vector PDF Engine**: Exports native vector PDFs via Headless Chromium (selectable, searchable text, 300+ DPI quality, clickable hyperlinks, embedded document title metadata).
+- **Mermaid.js v11 Diagrams**: Renders flowcharts, sequence diagrams, ER diagrams, class diagrams, and mindmaps (with or without code fences) as scalable vector SVGs.
+- **Paper Formats & Margins**: Supports A3, A4, A5, US Letter (8.5 × 11 in), and US Legal (8.5 × 14 in) with 4-sided millimeter margin controls or Full Bleed (0 mm).
+- **Smart Page Breaks**: Measures block elements to prevent slicing code blocks, tables, diagrams, and orphan headings across page boundaries.
+- **6 Curated Print Themes**: Professional, Academic (Merriweather serif), Minimal, Creative, Dark (OLED black background with light text), and Resume (compact CV layout).
+- **Multi-Format Export**: Export to vector PDF, standalone themed HTML, or raw Markdown (`.md`).
+- **Privacy & Cloud Sync**: Runs in the browser sandbox by default with no signup required. Optional 1-click Google OAuth enables MongoDB Atlas cloud library sync, shareable read-only links, and offline local fallback.
+
+## Key Pages
+
+- [Home](https://md2pdfx.vercel.app/): Overview, features, Mermaid diagram showcase, themes, comparison table, and FAQ.
+- [Markdown Editor](https://md2pdfx.vercel.app/editor): Live split CodeMirror editor with real-time preview and PDF/HTML/MD export.
+- [Privacy Policy](https://md2pdfx.vercel.app/privacy): Data handling, browser sandbox defaults, and cloud storage policy.
+- [Terms of Service](https://md2pdfx.vercel.app/terms): Terms of use for MD2PDFX.
+
+## Guides & Comparisons
+
+- [Markdown with Mermaid Diagrams to Vector PDF](https://md2pdfx.vercel.app/guides/markdown-mermaid-to-pdf): Step-by-step guide to exporting Mermaid.js v11 diagrams as crisp vector PDFs.
+- [Export Markdown to Dark Mode (OLED) PDF](https://md2pdfx.vercel.app/guides/markdown-to-pdf-dark-mode): How to preserve dark backgrounds and syntax colors in exported PDFs.
+- [ATS-Friendly PDF Resume in Markdown](https://md2pdfx.vercel.app/guides/markdown-resume-to-pdf): Format and export a selectable vector PDF resume using the Resume theme.
+- [MD2PDFX vs Pandoc vs Browser Print](https://md2pdfx.vercel.app/guides/md2pdfx-vs-pandoc): Side-by-side comparison of Markdown to PDF workflows.
+
+## Additional Resources
+
+- [Full Technical Reference (llms-full.txt)](https://md2pdfx.vercel.app/llms-full.txt): Detailed comparison table, paper sizes, theme catalog, and full FAQ.
+- [Sitemap](https://md2pdfx.vercel.app/sitemap.xml): XML sitemap of public routes.
+- [GitHub Repository](https://github.com/taherankhan/md2pdf): Source code and project documentation.

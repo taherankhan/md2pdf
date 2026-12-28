@@ -14,6 +14,7 @@ import ThemesSection from './sections/ThemesSection';
 import FaqSection from './sections/FaqSection';
 import LandingFooter from './sections/LandingFooter';
 import { THEMES } from './landingData';
+import SeoHead from '../../../shared/components/SeoHead';
 import { useScrollReveal } from './hooks/useScrollReveal';
 import { useLandingBodyTheme } from './hooks/useLandingBodyTheme';
 import './LandingPage.css';
@@ -31,6 +32,11 @@ const LandingPage: FC = () => {
 
   return (
     <div className="lp-root app-container">
+      <SeoHead
+        title="MD2PDFX – Markdown Editor | PDF, HTML & MD Export | Mermaid Diagrams"
+        description="Free Markdown workspace with CodeMirror editor, live preview, Mermaid.js v11 diagrams, smart page breaks, and vector PDF, HTML, or Markdown export. Six print themes — no signup to start."
+        canonicalPath="/"
+      />
       <LandingBackground />
       <LandingHeader />
 

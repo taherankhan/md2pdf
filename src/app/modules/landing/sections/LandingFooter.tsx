@@ -83,7 +83,16 @@ const LandingFooter: FC = () => {
           </div>
 
           <div className="lp-footer-bottom lp-footer-bottom--cyber">
-            <p>© {new Date().getFullYear()} PDF Generator · Built by {displayName}</p>
+            <p>© {new Date().getFullYear()} MD2PDFX · Built by {displayName}</p>
+            <nav className="lp-footer-legal" aria-label="Guides">
+              <Link to="/guides/markdown-mermaid-to-pdf">Mermaid PDF Guide</Link>
+              <span aria-hidden="true">·</span>
+              <Link to="/guides/markdown-to-pdf-dark-mode">Dark Mode PDF</Link>
+              <span aria-hidden="true">·</span>
+              <Link to="/guides/markdown-resume-to-pdf">Resume PDF</Link>
+              <span aria-hidden="true">·</span>
+              <Link to="/guides/md2pdfx-vs-pandoc">MD2PDFX vs Pandoc</Link>
+            </nav>
             <nav className="lp-footer-legal" aria-label="Legal">
               <Link to="/privacy">Privacy Policy</Link>
               <span aria-hidden="true">·</span>

@@ -1,5 +1,5 @@
 import { FC, useState, useMemo } from 'react';
-import { SEO_FAQS, FaqItem } from '../landingData';
+import { SEO_FAQS } from '../landingData';
 
 export const FaqSection: FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
@@ -30,30 +30,8 @@ export const FaqSection: FC = () => {
     setOpenIndices([]);
   };
 
-  // Structured JSON-LD Data for Google SEO FAQ Rich Snippets
-  const faqSchema = useMemo(() => {
-    return {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: SEO_FAQS.map((faq: FaqItem) => ({
-        '@type': 'Question',
-        name: faq.q,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: faq.a,
-        },
-      })),
-    };
-  }, []);
-
   return (
     <section id="lp-faq" className="lp-section lp-faq-section">
-      {/* Dynamic SEO FAQ Schema.org Structured Data */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-
       <div className="lp-section-inner">
         {/* Header */}
         <div className="lp-section-header text-center mb-5">

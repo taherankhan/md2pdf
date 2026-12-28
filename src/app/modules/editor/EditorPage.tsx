@@ -6,6 +6,7 @@ import ExportButton from "./components/ExportButton";
 import ThemeSelector from "./components/ThemeSelector";
 import ShareLinkButton from "./components/ShareLinkButton";
 import EditorViewToggle from "./components/EditorViewToggle";
+import SeoHead from "../../../shared/components/SeoHead";
 import type { MarkdownEditorHandle } from "./lib/editorHandle";
 import "./EditorPage.css";
 import { AnalyticsService } from "../../../services/AnalyticsService";
@@ -485,6 +486,11 @@ const EditorPage: FC = () => {
 
     return (
         <div className="editor-page">
+            <SeoHead
+                title="Markdown Editor & Vector PDF Converter | MD2PDFX"
+                description="Write Markdown with live split preview, Mermaid.js v11 diagrams, custom paper sizes (A3, A4, A5, Letter, Legal), and instant vector PDF, HTML, or .md export."
+                canonicalPath="/editor"
+            />
             <div className={`editor-toolbar ${fullScreenPane ? 'd-none' : ''}`}>
                 <div className="toolbar-left">
                     <button
